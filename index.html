@@ -435,7 +435,7 @@ const TASKS = [
    note:'09-22 EVE: S1-3 LOCKED, 20 prompts PASS after 3 graded rounds; S4 testing; S5-7 ungraded. 5 stars = Winning verified in app. \u00b7 09-22 TESTED: all 49 run live on GetHookd data in two niches by 4 agents, read-only, ~12 credits. 6 pass as written, 39 rewritten, 4 CUT (they would invent: no review text, no landing page contents). Library + Notion paste text built: data/research/gethookd-prompt-library-2026-09-22.html + .txt. 6 platform bugs found for Mladen (clipboard). Left: paste into Notion, send Alex. · Alex 09-18: &quot;just make sure to test each one of those prompts on actual real cases&quot;.'},
   {id:'offer499', who:'SELF', rec:'Done', status:'done', due:'before the Tue call', added:'2026-09-21',
    title:'Rewrite the strategist offer at a $499/mo floor and fix the time estimate',
-   detail:'Alex killed $299. His math: ~5-6 hours per client per month, one strategist carries 30-40 clients, 40 x $500 = $20k production against a $5-7k strategist salary. Also correct the game plan: my 1.5 h/customer/week was wrong. Real load = 1h onboarding call + 2-3h digesting their data, then ~5-6h/month. Add the ICP gate (already running ads, or $20-100k/mo budget and an experienced operator) and the first-5-free pilot. Doc: <code>data/research/gethookd-strategist-offer-gameplan-2026-09-18.html</code> + the shared link.',
+   detail:'Alex killed $299. His math: ~5-6 hours per client per month, one strategist carries 30-40 clients, 40 x $500 = $20k production from one strategist. Also correct the game plan: my 1.5 h/customer/week was wrong. Real load = 1h onboarding call + 2-3h digesting their data, then ~5-6h/month. Add the ICP gate (already running ads, or $20-100k/mo budget and an experienced operator) and the first-5-free pilot. Doc: <code>data/research/gethookd-strategist-offer-gameplan-2026-09-18.html</code> + the shared link.',
    note:'Vitaley 09-18: &quot;I never trust AI with this. It is not going to be one and a half.&quot; Republish the hidden link after editing.'},
   {id:'pilotoutreach', who:'SELF', rec:'P0', status:'todo', due:'this week', added:'2026-09-21',
    title:'Email 10 low-CHI agency-plan users for the FREE pilot, book 5 onboarding calls',
@@ -2212,7 +2212,7 @@ renderDay();
 .chk,.dbox,.grab,.tctl select,.pinbtn,#daysel{pointer-events:none} #addtask,#reset,.newform,.t-edit,#saved{display:none!important} .ditem{cursor:default}
 </style>
 <script>
-const GEN=1796357296375;
+const GEN=1796361805129;
 function livePaint(ms){const el=document.getElementById('live'),tx=document.getElementById('livetxt');if(!el)return;const age=(Date.now()-ms)/60000;el.className='';
  if(age<120){el.className='on';tx.textContent='Live, updated '+(age<1?'just now':Math.round(age)+' min ago');}
  else if(age<1440){el.className='stale';tx.textContent='Last update '+Math.round(age/60)+' h ago';}
