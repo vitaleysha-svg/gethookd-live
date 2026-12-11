@@ -252,13 +252,12 @@
     <div class="lvfilters">
       <select id="lvf-pri"><option value="">All priorities</option><option value="P0">P0 &middot; now</option><option value="P1">P1 &middot; this week</option><option value="P2">P2 &middot; soon</option><option value="P3">P3 &middot; backlog</option><option value="Done">Done</option></select>
       <select id="lvf-status"><option value="">All statuses</option><option value="todo">To do</option><option value="doing">In progress</option><option value="waiting">Waiting / blocked</option><option value="done">Done</option></select>
-      <select id="lvf-who"><option value="">All owners</option><option value="SELF">Vitaley</option><option value="ALEX">Alex</option><option value="MLADEN">Mladen</option><option value="LUCIA">Lucia</option><option value="OTHER">Someone else</option></select>
       <input type="search" id="lvf-q" placeholder="Search tasks">
       <label class="lvdone"><input type="checkbox" id="lvf-done"> Show done</label>
     </div>
     <div class="lvwrap"><table class="lvtable">
-      <colgroup><col><col style="width:80px"><col style="width:116px"><col style="width:112px"><col style="width:136px"></colgroup>
-      <thead><tr><th data-k="title">Task</th><th data-k="pri">Priority</th><th data-k="status">Status</th><th data-k="due" title="Taken from the date written on the card. No date means none was written.">Due date</th><th data-k="who">Owner</th></tr></thead>
+      <colgroup><col><col style="width:80px"><col style="width:116px"><col style="width:112px"></colgroup>
+      <thead><tr><th data-k="title">Task</th><th data-k="pri">Priority</th><th data-k="status">Status</th><th data-k="due" title="Taken from the date written on the card. No date means none was written.">Due date</th></tr></thead>
       <tbody id="lvbody"></tbody>
     </table></div>
   </div>
@@ -309,6 +308,7 @@ const TASKS = [
 {id:"kitreqhold1211", share:"alex", added:"2026-12-11", who:"Vitaley", rec:"P0", status:"waiting", due:"Mon 14 Dec: decide price and A/B test on the call, then submit", dueDate:"2026-12-14", title:"KIT BUILD REQUEST: on hold until the Monday call", detail:"<b>What it is:</b> the request that asks the developers to build the kit purchase, delivery and the one-time vs monthly test. It is drafted but NOT submitted.<br><b>Why on hold (Vitaley, 11 Dec):</b> price and the A/B test get discussed with Alex, Julia and Mladen on Monday first.<br><b>After the call:</b> CoS updates the draft, Vitaley submits it himself.<br><a href='https://claude.ai/artifact/L92Ra5DmddwhoziiX4YD4D' target='_blank'>Draft of the request</a> · <a href='https://claude.ai/artifact/MfYozbFdUuYr2ZU4e52afS' target='_blank'>Kit offer page</a> · <a href='https://claude.ai/artifact/1Za7AM7BhLNveUTFcUQjK9' target='_blank'>Monday agenda</a>"},
 {id:"chargeaudit1211", share:"alex", added:"2026-12-11", who:"SELF", rec:"P0", status:"doing", due:"Sat 12 Dec: first numbers; before the Monday call", dueDate:"2026-12-12", title:"AUDIT: do people really cancel and still get charged, or do they cancel late?", detail:"<b>11 Dec 20:50, checked twice:</b> of 6,265 people who asked to cancel in two months, about 60% were never charged and about 34% were charged first and cancelled later. 0 cancelled in trial and were still charged. Real cases are few: 27 had a bill collected after the cancel (21 cancelled in the hour after trial end), about 6 were charged after a finished cancel, and 19 are active today with their cancel removed (5 of them undone right after an overdue bill was paid; 2 already charged again). Still unproven: 318 timings and the unpaid-bill figures. Report file not saved yet (waits on Vitaley).<br><br><b>What it is:</b> our own check in the payment system, person by person, of everyone who cancelled in the last 60 days and everyone who wrote that they were charged after cancelling.<br><b>Why:</b> 93 cancel answers in 30 days mention a surprise charge. Lucia says the usual case is a failed trial-end payment that is collected after the person cancels. In September the same check found 0 of 33 real cases (2 of 81 over 90 days).<br><b>Started 11 Dec 19:50:</b> a helper is running it, read only. An independent check follows before any number is shown.<br><b>Output:</b> a counts-only page for the Monday call."},
 {id:"paymentfaileddraft1211", share:"alex", added:"2026-12-11", who:"Vitaley", rec:"P0", status:"waiting", due:"Waits on your read, then your word to publish", title:"PAYMENT FAILED column: the rule that fills it is built as a Draft", detail:"<b>What it is:</b> an automation that puts a card in the PAYMENT FAILED column for the callers.<br><b>Rule:</b> no day count. The card is created the moment the app marks a plan as ended for a failed payment. People who already hold an open card there are skipped. Card name: Payment failed: full name.<br><b>State 11 Dec:</b> Draft, not switched on, so the column shows 0 (register row 121). No owner and no alert on it yet.<br><a href='https://app.gohighlevel.com/v2/location/Frrwio9nFe8AfMStG1n6/automation/workflow/04ba919b-7297-49f1-98c0-541d35a7f17d' target='_blank'>Open the Draft</a>"},
+{id:"ghlfolders1211", share:"alex", added:"2026-12-11", who:"Vitaley", rec:"P1", status:"todo", due:"", title:"GHL CLEAN-UP: tidy the automations and put each one in the right folder", detail:"<b>What it is:</b> go through every automation in GoHighLevel, remove or archive the dead ones, and move each live one into the folder it belongs to.<br><b>Why (Vitaley, 11 Dec):</b> the list is hard to read and new people cannot tell what is live.<br><b>Goes with it:</b> a short note on each automation saying what it does and when (being tried on the Drafts first)."},
 {id:"ckreportcron1211", share:"alex", added:"2026-12-11", who:"Vitaley", rec:"P0", status:"todo", due:"2026-12-14", dueDate:"2026-12-14", title:"Churnkey retention report on a schedule, and the reports to the tech team again (try Grokbot)", detail:"11 Dec, his words: very important that we review this; get it on a cron basis, pulling from Churnkey; we used to send the retention reports to the tech team, do that again; P0: have Grokbot play around with automating these reports to the tech team, plus feedback for us on the cancel reasons and what users are saying. CoS note: the weekly report already exists as a skill (gethookd-churnkey-retention: three retention numbers, cancel reasons, a separate bug report for the developers); the fastest first step is to put that on a weekly schedule, then see what Grokbot adds. Open: what Grokbot can read today."},
 {id:"kitconfirm1211", share:"alex", added:"2026-12-11", who:"Vitaley", rec:"P0", status:"todo", due:"2026-12-12", dueDate:"2026-12-12", title:"$47 kit: ask Mladen what sends the purchase confirmation email", detail:"11 Dec: kit is with Mladen. Open: does the app or GHL send the confirmation; what the app writes on the contact at purchase; where the buyer gets the files and the 250 credits. Question is in the Mladen note draft (data/handoffs/mladen-note-2026-12-11.txt). The email itself is not written yet."},
 {id:"starthere1211", share:"alex", added:"2026-12-11", who:"SELF", rec:"P0", status:"todo", due:"Fri 11 Dec", dueDate:"2026-12-11", title:"START HERE Fri 11 Dec: finish the open items, then the master list, then Codex and Engineer 1, then retention prep and emails", detail:"His order, saved at the close of the 10 Dec session. Full list with files: <a href='../handoffs/running-list-2026-12-11.md'>running list, section START HERE</a>. <b>1. Finish (shortest first):</b> paste the Engineer 1 line; copy Julia (who the 17 Dec call is for); copy Mladen (owner of the two P0 rows due today); pick the cancel email wording; the kit (which skills ship, Edward output, request 13); tell Edward no code and that the call button row is filed; Lucia (findings page, failed-payment call-backs, Disputely position); call-back card decisions; outside test address for the support catch-all; Alex update lines 4a and 4d; Nicko confirms the refund alert. <b>2.</b> Master to-do walk. <b>3.</b> Codex and Engineer 1: map report, map check, the three held fixes. <b>4.</b> Retention prep and every unwritten email."},
@@ -2401,7 +2401,6 @@ function lvSorted(rows){
   return rows.slice().sort(C[k]||C.due);
 }
 function lvRowHTML(r){
-  const wp=r.owners.map(o=>o==='OTHER'?'<span class="who OTHER">'+escHtml(lvPlain(r.who)||'Other')+'</span>':'<span class="who '+o+'">'+LV_WHO.find(x=>x[0]===o)[1]+'</span>').join('');
   const nt=r.note.length>110?r.note.slice(0,108).trim()+'...':r.note;
   const sub=[nt?escHtml(nt):'',r.added?'added '+lvFmt(r.added,false):''].filter(Boolean).join(' &middot; ');
   const op=lvOpen.has(r.id);
@@ -2411,8 +2410,8 @@ function lvRowHTML(r){
     '<td><span class="lvpri lvp-'+r.pri+'">'+r.pri+'</span></td>'+
     '<td><span class="lvst st-'+escAttr(r.st)+'">'+escHtml(LV_STLBL[r.st]||r.st||'')+'</span></td>'+
     '<td class="lvdue'+(r.over?' lvover':'')+(r.today?' lvtoday':'')+'"'+(r.due?' title="'+r.due+(r.over?', overdue':r.today?', due today':'')+'"':'')+'>'+(r.due?lvFmt(r.due,true)+(r.today?' (today)':''):'')+'</td>'+
-    '<td class="lvwho">'+wp+'</td></tr>'+
-    (op?'<tr class="lvdetail" data-id="'+escAttr(r.id)+'"><td colspan="5"></td></tr>':'');
+    '</tr>'+
+    (op?'<tr class="lvdetail" data-id="'+escAttr(r.id)+'"><td colspan="4"></td></tr>':'');
 }
 /* sections like the Cards view: Pinned first (always open), then one collapsible group per priority; Done only when done rows are shown */
 const LVCKEY='gethookd_board_lvcollapsed_v1';
@@ -2429,8 +2428,8 @@ function lvSections(rows){
 function lvSectionHTML(sec){
   const col=sec.band!=='PIN'&&lvCol.has(sec.band);
   const head=sec.band==='PIN'
-    ?'<tr class="lvgh lvgh-pin"><td colspan="5"><span>&#9733; Pinned</span><span class="grpcount">'+sec.rows.length+'</span></td></tr>'
-    :'<tr class="lvgh'+(col?' collapsed':'')+'" data-band="'+sec.band+'"><td colspan="5"><span class="grpcaret">&#9656;</span><span>'+PLABEL[sec.band]+'</span><span class="grpcount">'+sec.rows.length+'</span></td></tr>';
+    ?'<tr class="lvgh lvgh-pin"><td colspan="4"><span>&#9733; Pinned</span><span class="grpcount">'+sec.rows.length+'</span></td></tr>'
+    :'<tr class="lvgh'+(col?' collapsed':'')+'" data-band="'+sec.band+'"><td colspan="4"><span class="grpcaret">&#9656;</span><span>'+PLABEL[sec.band]+'</span><span class="grpcount">'+sec.rows.length+'</span></td></tr>';
   if(col) return {html:head,shown:[]};
   const sorted=lvSorted(sec.rows);
   let html=head, shown=sorted;
@@ -2438,7 +2437,7 @@ function lvSectionHTML(sec){
     const dated=sorted.filter(r=>r.due), none=sorted.filter(r=>!r.due);
     shown=dated.concat(none);
     html+=dated.map(lvRowHTML).join('');
-    if(none.length) html+=(dated.length?'<tr class="lvsubgrp"><td colspan="5">No date set &middot; '+none.length+'</td></tr>':'')+none.map(lvRowHTML).join('');
+    if(none.length) html+=(dated.length?'<tr class="lvsubgrp"><td colspan="4">No date set &middot; '+none.length+'</td></tr>':'')+none.map(lvRowHTML).join('');
   } else html+=sorted.map(lvRowHTML).join('');
   return {html,shown};
 }
@@ -2448,7 +2447,7 @@ function lvBuild(){
   const count='<b>'+c.open+'</b> open tasks &middot; <b class="'+(c.over?'lvred':'')+'">'+c.over+'</b> overdue &middot; <b>'+c.week+'</b> due this week &middot; <b>'+c.nodate+'</b> no date set'+
     (rows.length!==c.open||lvShowDone?' &middot; showing '+rows.length:'');
   let body='', shown=[];
-  if(!rows.length) body='<tr><td colspan="5" class="lvempty">No tasks match these filters.</td></tr>';
+  if(!rows.length) body='<tr><td colspan="4" class="lvempty">No tasks match these filters.</td></tr>';
   else lvSections(rows).forEach(sec=>{const x=lvSectionHTML(sec);body+=x.html;shown=shown.concat(x.shown);});
   return {count,body,rows:shown,matched:rows};
 }
@@ -2476,7 +2475,6 @@ function lvSetView(v){
   const g=id=>document.getElementById(id);
   g('lvf-pri').addEventListener('change',e=>{lvF.pri=e.target.value;lvRender();});
   g('lvf-status').addEventListener('change',e=>{lvF.status=e.target.value;lvRender();});
-  g('lvf-who').addEventListener('change',e=>{lvF.who=e.target.value;lvRender();});
   g('lvf-q').addEventListener('input',e=>{lvF.q=e.target.value;lvRender();});
   g('lvf-done').addEventListener('change',e=>{lvShowDone=e.target.checked;lvRender();});
   lvSetView(lvView);
@@ -2492,7 +2490,7 @@ function lvSetView(v){
 .chk,.dbox,.grab,.tctl select,.pinbtn,#daysel{pointer-events:none} #addtask,#reset,.newform,.t-edit,#saved{display:none!important} .ditem{cursor:default}
 </style>
 <script>
-const GEN=1796993292604;
+const GEN=1796993599259;
 function livePaint(ms){const el=document.getElementById('live'),tx=document.getElementById('livetxt');if(!el)return;const age=(Date.now()-ms)/60000;el.className='';
  if(age<120){el.className='on';tx.textContent='Live, updated '+(age<1?'just now':Math.round(age)+' min ago');}
  else if(age<1440){el.className='stale';tx.textContent='Last update '+Math.round(age/60)+' h ago';}
