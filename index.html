@@ -120,7 +120,7 @@
   .dltag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.08em;border-radius:3px;padding:1px 6px;margin-right:8px;vertical-align:1px;border:1px solid currentColor}
   .dl-added{color:#4fc79b}.dl-done{color:#8fa3b8}.dl-removed{color:#ff7a63}.dl-reopened{color:#d9a441}.dl-status{color:#7d93ff}.dl-priority{color:#7d93ff}.dl-edited{color:#8fa3b8}.dl-daily{color:#4fc79b}.dl-weekly{color:#7d93ff}.dl-monthly{color:#d9a441}
   .addedchip{font-size:9.5px;color:#8fa3b8;border:1px solid #2a3a48;border-radius:3px;padding:1px 5px;margin-left:7px;white-space:nowrap;flex:none}
-  /* ---- added 2026-12-11: list view (one row per task, real due dates) + List | Cards switch ---- */
+  /* ---- added 2026-12-11: list view (one row per task, real due dates, Pinned then priority groups) + List | Cards switch ---- */
   .viewbar{display:flex;gap:6px;align-items:center;margin:0 0 12px;}
   .vbtn{font-size:12px;font-weight:700;padding:5px 13px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;user-select:none;}
   .vbtn.on{background:var(--ink);color:#fff;border-color:var(--ink);}
@@ -131,8 +131,8 @@
   .lvfilters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px;}
   .lvfilters input[type=search]{font:inherit;font-size:12.5px;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-width:190px;flex:1;}
   .lvfilters label.lvdone{font-size:12px;font-weight:600;color:var(--muted);display:flex;align-items:center;gap:5px;cursor:pointer;user-select:none;}
-  .lvwrap{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto;box-shadow:0 1px 2px rgba(0,0,0,.03);}
-  table.lvtable{width:100%;border-collapse:collapse;font-size:13px;}
+  .lvwrap{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.03);width:100%;}
+  table.lvtable{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13px;}
   .lvtable th{text-align:left;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:9px 10px;border-bottom:1px solid var(--line);background:#fbfcfe;cursor:pointer;user-select:none;white-space:nowrap;}
   .lvtable th:hover{color:var(--ink);}
   .lvtable th .lvarr{color:var(--ink);margin-left:3px;}
@@ -140,7 +140,9 @@
   .lvtable tr.lvrow{cursor:pointer;}
   .lvtable tr.lvrow:hover td{background:#f8fafc;}
   .lvtable tr.lvrow.lvopen td{background:#f3f6fb;}
-  .lvtable td.lvtask{font-weight:600;min-width:240px;}
+  .lvtable td{overflow-wrap:anywhere;}
+  .lvtable td.lvtask{font-weight:600;}
+  .lvsub{font-size:11.5px;font-weight:400;color:var(--muted);margin:2px 0 0 16px;}
   .lvtable td.lvtask .chev{margin-right:5px;}
   .lvtable tr.lvopen .chev{transform:rotate(90deg);}
   .lvpin{color:#e2ad2a;margin-right:4px;}
@@ -149,10 +151,14 @@
   .lvp-P0{background:var(--p0bg);color:var(--p0);} .lvp-P1{background:var(--p1bg);color:var(--p1);} .lvp-P2{background:var(--p2bg);color:var(--p2);} .lvp-P3{background:var(--p3bg);color:var(--p3);} .lvp-Done{background:var(--donebg);color:var(--done);}
   .lvst{font-size:11.5px;color:var(--muted);white-space:nowrap;} .lvst.st-waiting{color:var(--p1);font-weight:700;} .lvst.st-doing{color:var(--done);font-weight:700;}
   .lvdue{white-space:nowrap;font-variant-numeric:tabular-nums;} .lvdue.lvover{color:var(--p0);font-weight:800;} .lvdue.lvtoday{color:var(--p1);font-weight:800;}
-  .lvnote{color:var(--muted);font-size:12px;max-width:190px;}
-  .lvwho{white-space:nowrap;} .lvwho .who{margin-right:3px;display:inline-block;margin-bottom:2px;}
+  .lvwho{white-space:normal;} .lvwho .who{margin-right:3px;display:inline-block;margin-bottom:2px;}
   .lvwho .who.OTHER{background:var(--p3bg);color:var(--p3);}
-  .lvadded{color:#8fa3b8;font-size:12px;white-space:nowrap;}
+  .lvtable tr.lvsubgrp td{font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#9aa3af;padding:6px 10px 4px 26px;background:#fff;}
+  .lvtable tr.lvgh td{padding:14px 10px 6px;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--bg);border-bottom:1px solid var(--line);cursor:pointer;user-select:none;}
+  .lvtable tr.lvgh td>span{margin-right:7px;} .lvtable tr.lvgh .grpcaret{transform:rotate(90deg);} .lvtable tr.lvgh.collapsed .grpcaret{transform:rotate(0deg);}
+  .lvtable tr.lvgh-pin td{color:#a36f00;cursor:default;}
+  .lvtable tr.lvpinned td{background:#fff6d6;} .lvtable tr.lvpinned:hover td{background:#fcefc2;}
+  #listview .task{max-width:100%;} #listview .tdetail,#listview .tnote,#listview .ttitle{overflow-wrap:anywhere;}
   .lvtable tr.lvgrp td{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:#f5f6f8;padding:7px 10px;cursor:default;}
   .lvtable tr.lvgrp.lvgrp-over td{color:var(--p0);}
   .lvtable tr.lvdetail>td{padding:0 10px 6px;background:#f3f6fb;}
@@ -251,7 +257,8 @@
       <label class="lvdone"><input type="checkbox" id="lvf-done"> Show done</label>
     </div>
     <div class="lvwrap"><table class="lvtable">
-      <thead><tr><th data-k="title">Task</th><th data-k="pri">Priority</th><th data-k="status">Status</th><th data-k="due" title="Taken from the date written on the card. No date means none was written.">Due date</th><th data-k="note">Due note</th><th data-k="who">Owner</th><th data-k="added">Added</th></tr></thead>
+      <colgroup><col><col style="width:80px"><col style="width:116px"><col style="width:112px"><col style="width:136px"></colgroup>
+      <thead><tr><th data-k="title">Task</th><th data-k="pri">Priority</th><th data-k="status">Status</th><th data-k="due" title="Taken from the date written on the card. No date means none was written.">Due date</th><th data-k="who">Owner</th></tr></thead>
       <tbody id="lvbody"></tbody>
     </table></div>
   </div>
@@ -2395,37 +2402,55 @@ function lvSorted(rows){
 }
 function lvRowHTML(r){
   const wp=r.owners.map(o=>o==='OTHER'?'<span class="who OTHER">'+escHtml(lvPlain(r.who)||'Other')+'</span>':'<span class="who '+o+'">'+LV_WHO.find(x=>x[0]===o)[1]+'</span>').join('');
-  const nt=r.note.length>52?r.note.slice(0,50).trim()+'...':r.note;
+  const nt=r.note.length>110?r.note.slice(0,108).trim()+'...':r.note;
+  const sub=[nt?escHtml(nt):'',r.added?'added '+lvFmt(r.added,false):''].filter(Boolean).join(' &middot; ');
   const op=lvOpen.has(r.id);
-  return '<tr class="lvrow'+(op?' lvopen':'')+(r.done?' lvisdone':'')+'" data-id="'+escAttr(r.id)+'">'+
-    '<td class="lvtask"><span class="chev">&#9656;</span>'+(r.pinned?'<span class="lvpin" title="Pinned">&#9733;</span>':'')+r.title+'</td>'+
+  return '<tr class="lvrow'+(op?' lvopen':'')+(r.done?' lvisdone':'')+(r.pinned?' lvpinned':'')+'" data-id="'+escAttr(r.id)+'">'+
+    '<td class="lvtask"><div class="lvtt"><span class="chev">&#9656;</span>'+(r.pinned?'<span class="lvpin" title="Pinned">&#9733;</span>':'')+r.title+'</div>'+
+      (sub?'<div class="lvsub" title="'+escAttr(r.note)+'">'+sub+'</div>':'')+'</td>'+
     '<td><span class="lvpri lvp-'+r.pri+'">'+r.pri+'</span></td>'+
     '<td><span class="lvst st-'+escAttr(r.st)+'">'+escHtml(LV_STLBL[r.st]||r.st||'')+'</span></td>'+
     '<td class="lvdue'+(r.over?' lvover':'')+(r.today?' lvtoday':'')+'"'+(r.due?' title="'+r.due+(r.over?', overdue':r.today?', due today':'')+'"':'')+'>'+(r.due?lvFmt(r.due,true)+(r.today?' (today)':''):'')+'</td>'+
-    '<td class="lvnote" title="'+escAttr(r.note)+'">'+escHtml(nt)+'</td>'+
-    '<td class="lvwho">'+wp+'</td>'+
-    '<td class="lvadded">'+(r.added?lvFmt(r.added,false):'')+'</td></tr>'+
-    (op?'<tr class="lvdetail" data-id="'+escAttr(r.id)+'"><td colspan="7"></td></tr>':'');
+    '<td class="lvwho">'+wp+'</td></tr>'+
+    (op?'<tr class="lvdetail" data-id="'+escAttr(r.id)+'"><td colspan="5"></td></tr>':'');
+}
+/* sections like the Cards view: Pinned first (always open), then one collapsible group per priority; Done only when done rows are shown */
+const LVCKEY='gethookd_board_lvcollapsed_v1';
+let lvCol; try{const cc=JSON.parse(localStorage.getItem(LVCKEY)||'null');lvCol=new Set(Array.isArray(cc)?cc:['Done']);}catch(e){lvCol=new Set(['Done']);}
+function lvToggleGroup(band){if(lvCol.has(band))lvCol.delete(band);else lvCol.add(band);try{localStorage.setItem(LVCKEY,JSON.stringify([...lvCol]));}catch(e){}lvRender();}
+function lvSections(rows){
+  const pinned=rows.filter(r=>r.pinned&&!r.done), rest=rows.filter(r=>!(r.pinned&&!r.done));
+  const out=[];
+  if(pinned.length) out.push({band:'PIN',rows:pinned});
+  PRIS.forEach(b=>{const rs=rest.filter(r=>(r.done?'Done':r.pri)===b);if(rs.length)out.push({band:b,rows:rs});});
+  return out;
+}
+/* inside a section: the chosen column sort; for Due date: dated rows first (overdue rise to the top), then a "No date set" divider */
+function lvSectionHTML(sec){
+  const col=sec.band!=='PIN'&&lvCol.has(sec.band);
+  const head=sec.band==='PIN'
+    ?'<tr class="lvgh lvgh-pin"><td colspan="5"><span>&#9733; Pinned</span><span class="grpcount">'+sec.rows.length+'</span></td></tr>'
+    :'<tr class="lvgh'+(col?' collapsed':'')+'" data-band="'+sec.band+'"><td colspan="5"><span class="grpcaret">&#9656;</span><span>'+PLABEL[sec.band]+'</span><span class="grpcount">'+sec.rows.length+'</span></td></tr>';
+  if(col) return {html:head,shown:[]};
+  const sorted=lvSorted(sec.rows);
+  let html=head, shown=sorted;
+  if(lvSort.k==='due'){
+    const dated=sorted.filter(r=>r.due), none=sorted.filter(r=>!r.due);
+    shown=dated.concat(none);
+    html+=dated.map(lvRowHTML).join('');
+    if(none.length) html+=(dated.length?'<tr class="lvsubgrp"><td colspan="5">No date set &middot; '+none.length+'</td></tr>':'')+none.map(lvRowHTML).join('');
+  } else html+=sorted.map(lvRowHTML).join('');
+  return {html,shown};
 }
 /* everything the list shows, as text: {count, body, rows}. No page access, so it can be tested on its own. */
 function lvBuild(){
-  const all=lvRows(), c=lvCounts(all), rows=lvSorted(lvFilter(all));
+  const all=lvRows(), c=lvCounts(all), rows=lvFilter(all);
   const count='<b>'+c.open+'</b> open tasks &middot; <b class="'+(c.over?'lvred':'')+'">'+c.over+'</b> overdue &middot; <b>'+c.week+'</b> due this week &middot; <b>'+c.nodate+'</b> no date set'+
     (rows.length!==c.open||lvShowDone?' &middot; showing '+rows.length:'');
-  const grp=(cls,label,n)=>'<tr class="lvgrp '+cls+'"><td colspan="7">'+label+' &middot; '+n+'</td></tr>';
-  let body='';
-  if(!rows.length) body='<tr><td colspan="7" class="lvempty">No tasks match these filters.</td></tr>';
-  else if(lvSort.k==='due'){
-    const dated=rows.filter(r=>r.due), none=rows.filter(r=>!r.due);
-    if(lvSort.dir===1){
-      const over=dated.filter(r=>r.over), rest=dated.filter(r=>!r.over&&!r.done), fin=dated.filter(r=>r.done);
-      if(over.length) body+=grp('lvgrp-over','Overdue',over.length)+over.map(lvRowHTML).join('');
-      if(rest.length) body+=grp('','Coming up',rest.length)+rest.map(lvRowHTML).join('');
-      if(fin.length) body+=grp('','Done, with a date',fin.length)+fin.map(lvRowHTML).join('');
-    } else if(dated.length) body+=grp('','With a date',dated.length)+dated.map(lvRowHTML).join('');
-    if(none.length){ none.sort((a,b)=>(LV_RANK[a.pri]-LV_RANK[b.pri])||(a.i-b.i)); body+=grp('','No date set',none.length)+none.map(lvRowHTML).join(''); }
-  } else body=rows.map(lvRowHTML).join('');
-  return {count,body,rows};
+  let body='', shown=[];
+  if(!rows.length) body='<tr><td colspan="5" class="lvempty">No tasks match these filters.</td></tr>';
+  else lvSections(rows).forEach(sec=>{const x=lvSectionHTML(sec);body+=x.html;shown=shown.concat(x.shown);});
+  return {count,body,rows:shown,matched:rows};
 }
 function lvRender(){
   const tb=document.getElementById('lvbody'); if(!tb)return;
@@ -2446,7 +2471,7 @@ function lvSetView(v){
   const cardsRender=render;
   render=function(){cardsRender(); if(lvView==='list')lvRender();};
   document.getElementById('viewbar').addEventListener('click',e=>{const b=e.target.closest('.vbtn');if(b)lvSetView(b.dataset.v);});
-  document.getElementById('lvbody').addEventListener('click',e=>{const tr=e.target.closest('tr.lvrow');if(!tr)return;const id=tr.dataset.id;if(lvOpen.has(id)){lvOpen.delete(id);openSet.delete(id);}else lvOpen.add(id);lvRender();});
+  document.getElementById('lvbody').addEventListener('click',e=>{const gh=e.target.closest('tr.lvgh[data-band]');if(gh){lvToggleGroup(gh.dataset.band);return;}const tr=e.target.closest('tr.lvrow');if(!tr)return;const id=tr.dataset.id;if(lvOpen.has(id)){lvOpen.delete(id);openSet.delete(id);}else lvOpen.add(id);lvRender();});
   document.querySelector('#listview thead').addEventListener('click',e=>{const th=e.target.closest('th[data-k]');if(!th)return;if(lvSort.k===th.dataset.k)lvSort.dir=-lvSort.dir;else lvSort={k:th.dataset.k,dir:1};lvRender();});
   const g=id=>document.getElementById(id);
   g('lvf-pri').addEventListener('change',e=>{lvF.pri=e.target.value;lvRender();});
@@ -2467,7 +2492,7 @@ function lvSetView(v){
 .chk,.dbox,.grab,.tctl select,.pinbtn,#daysel{pointer-events:none} #addtask,#reset,.newform,.t-edit,#saved{display:none!important} .ditem{cursor:default}
 </style>
 <script>
-const GEN=1796990571365;
+const GEN=1796991178941;
 function livePaint(ms){const el=document.getElementById('live'),tx=document.getElementById('livetxt');if(!el)return;const age=(Date.now()-ms)/60000;el.className='';
  if(age<120){el.className='on';tx.textContent='Live, updated '+(age<1?'just now':Math.round(age)+' min ago');}
  else if(age<1440){el.className='stale';tx.textContent='Last update '+Math.round(age/60)+' h ago';}
