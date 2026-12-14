@@ -163,6 +163,18 @@
   .lvtable tr.lvgrp.lvgrp-over td{color:var(--p0);}
   .lvtable tr.lvdetail>td{padding:0 10px 6px;background:#f3f6fb;}
   #listview .grab{display:none;}
+  /* ---- added 2026-12-14: My order in the list view (drag the dots at the left of a row) ---- */
+  .lvorder{font-size:12px;font-weight:700;padding:5px 13px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;user-select:none;white-space:nowrap;}
+  .lvorder.on{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .lvgrab{display:none;width:16px;margin:0 4px 0 -4px;color:#c3cad6;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;font-weight:800;text-align:center;}
+  body.lv-manual .lvgrab{display:inline-block;}
+  body.lv-manual .lvsub{margin-left:32px;}
+  .lvtable tr.lvrow:hover .lvgrab{color:var(--muted);}
+  .lvtable tr.lvpinned .lvgrab,.lvtable tr.lvisdone .lvgrab{visibility:hidden;}
+  .lvtable tr.lvdragging td{opacity:.35;}
+  .lvtable tr.lvdropline td{padding:0;height:3px;background:var(--ink);border:0;}
+  .lvtable tr.lvgh.lvdropok td{background:#e8eefc;}
+  .lvghost{position:fixed;z-index:999;pointer-events:none;box-shadow:0 12px 32px rgba(15,20,40,.28);border-radius:8px;background:var(--card);padding:8px 12px;font-size:13px;font-weight:600;max-width:520px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .lvempty{padding:18px;color:var(--muted);font-size:13px;text-align:center;}
 </style>
 </head>
@@ -253,6 +265,7 @@
       <select id="lvf-pri"><option value="">All priorities</option><option value="P0">P0 &middot; now</option><option value="P1">P1 &middot; this week</option><option value="P2">P2 &middot; soon</option><option value="P3">P3 &middot; backlog</option><option value="Done">Done</option></select>
       <select id="lvf-status"><option value="">All statuses</option><option value="todo">To do</option><option value="doing">In progress</option><option value="waiting">Waiting / blocked</option><option value="done">Done</option></select>
       <input type="search" id="lvf-q" placeholder="Search tasks">
+      <span class="lvorder" id="lvorder" title="Your own order. Drag the dots at the left of a row to move it. Click a column name to sort by that column instead.">My order</span>
       <label class="lvdone"><input type="checkbox" id="lvf-done"> Show done</label>
     </div>
     <div class="lvwrap"><table class="lvtable">
@@ -334,7 +347,7 @@ const TASKS = [
 {id:"alexreplies1213", share:"self", added:"2026-12-13", who:"Vitaley", rec:"P0", status:"todo", due:"", title:"REPLIES TO THE ALEX EMAILS: 97 of 109 have no answer (last 14 days)", detail:"<b>14 Dec 13:30, where it stands now:</b> the backlog is worked. Of the 28 on the list (26 real, 2 stop requests): you answered 17, handed 6 to Nicko (each has a support card in NEW), read 3 and left them, 1 older real reply sits with Nicko unanswered, 1 stop request is Lucio-owned and already blocked from email. Both stop requests were already blocked. THE FIX: your call 14 Dec: no alert email and no label; the reply rule stays as it was (assign to you, mark unread). New automation for replies to Alex campaigns (assign to you, mark unread) built and being launched (register rows 150, 152). Known small miss: replies to campaigns sent from your own sending address mostly arrive another way and are not caught; send reply-seeking campaigns from the Alex address. LEFT: Nicko answers his 7; launch read-back.<br><b>13 Dec 22:30, every thread opened (corrects the first count):</b> of the 97 replies with no answer in the list view, 23 did get an email from a person inside the thread, so 74 got nothing back. Of those, 26 are REAL questions or requests still unanswered (25 yours, 1 Nicko), from 29 Nov to 12 Dec: about 6 cancel or refund, 5 on the discount offer, 3 PROMPTS keyword, 2 sent their niche, 10 other questions (topic split by keyword, rough). WHY YOU DO NOT SEE THEM: 25 of the 26 show as read. In the records the next email we send that person (mostly a campaign) is followed by the conversation showing read; 59 of your 75 got a later email and all 59 show read (cause inferred from that pattern). The private list is in  Next: answer the 26, cancel and refund first; then a fix so a reply cannot be buried by the next send. <b>What it is:</b> when a customer replies to an email sent in Alex's name, the reply comes into our email system. Read 13 Dec (verified, last 14 days): 109 clear replies. 78 sit in your inbox, 16 with Nicko, 13 with Lucio, 2 with Edward. Only 12 got an answer. 97 have no email sent back. Only 2 show as unread, so they were opened and not answered (who opened them is not shown). Some may need no answer (thanks, unsubscribe): the messages were not read. <b>Next:</b> say go and the inbox drafter sorts the 97 into needs-an-answer and no-answer-needed, and drafts the answers for you to send. The 13 with Lucio reach nobody."},
 {id:"newsletterrefund1214", share:"self", added:"2026-12-14", who:"SELF", rec:"P1", status:"todo", due:"", title:"FOUND: newsletters to the support mailbox land as refund requests for Nicko", detail:"<b>What it is:</b> the support ticket automation moves an email to the refund stage when its text holds certain words. The list has 70 words, and broad ones like unsubscribe, cancel and refund. Newsletters sent to the support mailbox carry an unsubscribe line in the footer, so they trip it.<br><b>Seen 14 Dec (helper read, verified):</b> 6 newsletter senders in the scan; one was labelled as a refund request on 13 Dec. Nicko gets a junk refund card each time.<br><b>Proposal for your go, not built:</b> take the word unsubscribe out of that word list. A real refund or cancel request still matches on its own words.<br><b>Also learned:</b> the check reads the whole email including the quoted part (inferred, no run can show it), so a word route on replies to our own emails would misfire."},
 {id:"seqlock1213", share:"self", added:"2026-12-13", who:"SELF", rec:"P1", status:"todo", due:"", title:"FOUND: people who drop out of the trial nudge keep the in-a-series label", detail:"<b>14 Dec 12:25 update:</b> the proposal at the bottom of this card is WITHDRAWN. Those three exits fire when someone starts a trial, and the trial series uses the same label, so removing it there would unlock people mid-series. Count today (GHL, 12:19): 1,103 carry the label; at least 50 (5%) have not changed in over 10 days and look stuck, 40 of them over 30 days. Of the 50, 39 are still registered with no card, and 26 already carry the nudge-finished label, so they did not get stuck at those exits. Cause not known yet. Next: read the entry history of a few of the 39 (read only), then a clean-up of the stuck people on your go. What it is: the trial nudge for no-card sign-ups puts an in-a-series label on each person so other emails skip them. Its three old still-registered checks end the series without taking that label off. So someone who adds a card mid-series can stay locked out of other emails. Seen on screen 13 Dec, not changed. Count now (GHL, 13 Dec 21:50): 1,154 contacts carry the label; 124 of them also carry the nudge-finished label. How many are truly stuck is not counted yet. The new OK to send? checks (register row 142) do remove the label. Proposal for your go: add the same remove-label step to the three old exits."},
-{id:"ckreportcron1211", share:"alex", added:"2026-12-11", who:"Vitaley", rec:"P0", status:"doing", due:"Being built 14 Dec. First scheduled run Fri 18 Dec, after your yes to switch it on", dueDate:"2026-12-18", title:"FRIDAY REPORTS: Churnkey feedback and the technical report for the developers, every week on a schedule (no Grokbot needed)", detail:"<b>What it is:</b> two weekly reads made from what members type when they cancel in Churnkey. (1) Why people cancel: reasons and themes, for you, Alex and Julia. (2) Technical problems only: bugs and broken things, for Mladen and the developers. You asked on 11 Dec to put this on a schedule and to send the technical report to the developers again.<br><b>Grokbot: not needed.</b> Nothing here is connected to it, and nobody on the team has it set up (Slack searched 14 Dec, no trace). The tool that builds both reports already exists on this Mac and reads Churnkey directly. Waiting on Grokbot would add a dependency and no gain.<br><b>Where it stands (checked 14 Dec):</b> last run by hand Fri 11 Dec: <a href='churnkey-feedback-themes-2026-12-11.html' target='_blank'>themes page, 11 Dec</a>, plus a technical-only pack that became developer tracker rows on 12 Dec. Before that: 23 Oct. Seven weeks were skipped because nothing runs on a schedule.<br><b>Being built now (14 Dec):</b> a job on this Mac for every Friday 09:00 Manila. It reads the past 7 days from Churnkey, read only. It builds both pages and puts a notice on your screen. If the Mac is asleep at 09:00 it runs when you open it. It sends nothing: you read the page, then you forward it.<br><b>Needs your yes:</b> switching the schedule on, after the test run passes and you have seen the first two pages.<br><b>Also close:</b> your older card from 10 Nov, Weekly Churnkey cancel reasons + typed feedback. It is the same work."},
+{id:"ckreportcron1211", share:"alex", added:"2026-12-11", who:"Vitaley", rec:"P0", status:"doing", due:"Being built 14 Dec. First scheduled run Fri 18 Dec, after your yes to switch it on", dueDate:"2026-12-18", title:"FRIDAY REPORTS: Churnkey feedback and the technical report for the developers, every week on a schedule (no Grokbot needed)", detail:"<b>What it is:</b> two weekly reads made from what members type when they cancel in Churnkey. (1) Why people cancel: reasons and themes, for you, Alex and Julia. (2) Technical problems only: bugs and broken things, for Mladen and the developers. You asked on 11 Dec to put this on a schedule and to send the technical report to the developers again.<br><b>Grokbot: not needed.</b> Nothing here is connected to it, and nobody on the team has it set up (Slack searched 14 Dec, no trace). The tool that builds both reports already exists on this Mac and reads Churnkey directly. Waiting on Grokbot would add a dependency and no gain.<br><b>Where it stands (checked 14 Dec):</b> last run by hand Fri 11 Dec: <a href='churnkey-feedback-themes-2026-12-11.html' target='_blank'>themes page, 11 Dec</a>, plus a technical-only pack that became developer tracker rows on 12 Dec. Before that: 23 Oct. Seven weeks were skipped because nothing runs on a schedule.<br><b>Being built now (14 Dec):</b> a job on this Mac for every Friday 09:00 Manila. It reads the past 7 days from Churnkey, read only. It builds both pages and puts a notice on your screen. If the Mac is asleep at 09:00 it runs when you open it. It sends nothing: you read the page, then you forward it.<br><b>Template APPROVED by you 14 Dec (no retention numbers):</b> Page 1, why people cancelled: top line (sessions, who wrote, real answers; members and trials apart), Focus now (themes ranked, with count, share, quotes, what we can do), What changed against the week before, Filtered out, Method. Page 2, technical problems for the developers: top line, Fix first (problem groups ranked, each marked new or repeat), Method. Both: past 7 days, no customer names or emails, detail under dropdowns.<br><b>Next:</b> the test run finishes, you get the first two sample pages, then the schedule goes on.<br><b>Also close:</b> your older card from 10 Nov, Weekly Churnkey cancel reasons + typed feedback. It is the same work."},
 {id:"kitconfirm1211", share:"alex", added:"2026-12-11", who:"Vitaley", rec:"P0", status:"todo", due:"2026-12-12", dueDate:"2026-12-12", title:"$47 kit: ask Mladen what sends the purchase confirmation email", detail:"<b>14 Dec 13:52, answered, this card can close:</b> the 11 Dec call settled it: GoHighLevel sends the confirmation, started by a field the app writes at purchase. What is left (the field and the email) is on the card $47 kit: build the GHL side of the purchase confirmation email.<br>11 Dec: kit is with Mladen. Open: does the app or GHL send the confirmation; what the app writes on the contact at purchase; where the buyer gets the files and the 250 credits. Question is in the Mladen note draft (data/handoffs/mladen-note-2026-12-11.txt). The email itself is not written yet."},
 {id:"starthere1211", share:"alex", added:"2026-12-11", who:"SELF", rec:"P0", status:"todo", due:"Fri 11 Dec", dueDate:"2026-12-11", title:"START HERE Fri 11 Dec: finish the open items, then the master list, then Codex and Engineer 1, then retention prep and emails", detail:"His order, saved at the close of the 10 Dec session. Full list with files: <a href='../handoffs/running-list-2026-12-11.md'>running list, section START HERE</a>. <b>1. Finish (shortest first):</b> paste the Engineer 1 line; copy Julia (who the 17 Dec call is for); copy Mladen (owner of the two P0 rows due today); pick the cancel email wording; the kit (which skills ship, Edward output, request 13); tell Edward no code and that the call button row is filed; Lucia (findings page, failed-payment call-backs, Disputely position); call-back card decisions; outside test address for the support catch-all; Alex update lines 4a and 4d; Nicko confirms the refund alert. <b>2.</b> Master to-do walk. <b>3.</b> Codex and Engineer 1: map report, map check, the three held fixes. <b>4.</b> Retention prep and every unwritten email."},
 {id:"edwardcall1210", share:"alex", added:"2026-12-11", who:"SELF + EDWARD", rec:"P0", status:"todo", due:"kit to Mladen Fri 11 Dec (his note to Mladen)", dueDate:"2026-12-11", title:"EDWARD CALLS 10 DEC: Edward finishes the kit content; what Vitaley owes", detail:"11 Dec 12:07: Vitaley reports the kit is sent to Mladen with everything. 11 Dec 09:27: Edward reports the kit finished. Community line is Discord early access (Vitaley). Pop-up with that change: <a href='https://claude.ai/artifact/TTGCBu6eXsix8fPCqGsPa1' target='_blank'>Discord version</a>. Next: hand everything to Mladen. <b>11 Dec 00:20: NO CODE (his decision). There is already a yearly discount, members just upgrade. TAKE30 dropped; tell Edward.</b> From the full transcripts of two calls (about 19 minutes each; 101 commitment points re-checked, 6 added on the second pass). Analysis: <a href='gethookd-edward-sync-analysis-2026-12-10.md'>gethookd-edward-sync-analysis-2026-12-10.md</a>. <b>EDWARD NOW OWNS:</b> all kit content, which how-to documents go in, the rewrite of the kit pop-up. He rebuilds every document to stand alone (no BBA, no Notion links, images in, video links to GetHookd, 2027 Edition). <b>VITALEY OWES:</b> (1) the 30 percent yearly code for Edward: created in Stripe 10 Dec night, app admin step and one checkout look still open, no OK from Alex found yet; (2) hand the finished kit to Mladen (request 13 not filed); (3) go over the conference findings with Edward; (4) tell Edward the always-on call button row is filed (due 18 Dec); (5) review his new pop-up side by side with the current one; (6) ask Julia whether Discord is in this release. <b>EDWARD:</b> finish documents and pop-up; test a 3-day booking window and go back to 2 days if show-ups drop; in-app chat: Alex call invite off 17 Dec, old job post off (he reports done), new message after about 8 minutes on the site. <b>TWO SOURCES DISAGREE, his call:</b> which files are the kit: on the call he approved Edward 6 skills with his videos as the source of truth; our 7 Dec test passed 4 and put both video skills on hold. Risky ad lines: Edward version warns and writes them; our version never writes them. Install step: his tutorials say tell Claude to install; we removed that path as unproven. Discord in or out. <b>RISK:</b> Edward describes the code as 30 percent off in exchange for a review; review sites restrict rewarded reviews, check before he says it to a customer. <b>SIGNAL:</b> call bookings down since Black Friday; long-time members use a small part of the product; how to read video ads is the top question on calls."},
@@ -2106,7 +2119,8 @@ function isPinned(id){return pins.indexOf(id)>=0;}
 function savePins(){ try{localStorage.setItem(PKEY,JSON.stringify(pins));}catch(e){} const s=document.getElementById('saved'); if(s){s.classList.add('show');setTimeout(()=>s.classList.remove('show'),800);} }
 function togglePin(id){ if(isPinned(id)){ pins=pins.filter(x=>x!==id); logEvt('unpinned',id); } else { pins.unshift(id); logEvt('pinned',id); } savePins(); render(); }
 order=order.filter(id=>byId[id]);
-TASKS.concat(custom).forEach(t=>{ if(!order.includes(t.id)) order.push(t.id); });
+/* 14 Dec 2026: a card that is new to this browser lands on top of its priority section, not at the bottom (with My order nothing else would lift it into view) */
+(function(){const nw=TASKS.concat(custom).filter(t=>!order.includes(t.id)).map(t=>t.id); if(nw.length) order=nw.concat(order);})();
 (function(){const MK='gethookd_board_mig_20261119_bangertop';try{if(localStorage.getItem(MK))return;}catch(e){return;}const id='banger5min1119';if(byId[id]){order=[id].concat(order.filter(x=>x!==id));}try{localStorage.setItem(OKEY,JSON.stringify(order));localStorage.setItem(MK,'1');}catch(e){}})();
 (function(){const MK='gethookd_board_mig_20261120_notiontop';try{if(localStorage.getItem(MK))return;}catch(e){return;}const id='notionmigrate1119';if(byId[id]){order=[id].concat(order.filter(x=>x!==id));}try{localStorage.setItem(OKEY,JSON.stringify(order));localStorage.setItem(MK,'1');}catch(e){}})();
 /* one-time 2 Dec 2026 (Vitaley: re-organize by priority, then by deadline): open P0 then P1 cards in deadline order, waiting-on-others last, merged leftovers at the bottom. He can still drag. */
@@ -2381,7 +2395,10 @@ const LV_RANK={P0:0,P1:1,P2:2,P3:3,Done:4};
 const LV_STLBL=Object.fromEntries(STATUSES);
 const LV_WHO=[['SELF','Vitaley',/\bSELF\b|\bvitaley\b/i],['ALEX','Alex',/\bALEX\b/i],['MLADEN','Mladen',/\bMLADEN\b/i],['LUCIA','Lucia',/\bLUCIA\b/i]];
 const LV_W=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], LV_M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-let lvSort={k:'due',dir:1}, lvShowDone=false, lvF={pri:'',status:'',who:'',q:''}, lvOpen=new Set();
+const LVSKEY='gethookd_board_lvsort_v1';
+let lvSort={k:'manual',dir:1}; try{const sv=JSON.parse(localStorage.getItem(LVSKEY)||'null'); if(sv&&['manual','title','pri','status','due'].indexOf(sv.k)>=0)lvSort={k:sv.k,dir:sv.dir===-1?-1:1};}catch(e){}
+function lvSaveSort(){try{localStorage.setItem(LVSKEY,JSON.stringify(lvSort));}catch(e){}}
+let lvShowDone=false, lvF={pri:'',status:'',who:'',q:''}, lvOpen=new Set();
 function lvPlain(h){return String(h==null?'':h).replace(/<br\s*\/?>/gi,' ').replace(/<[^>]*>/g,'').replace(/&nbsp;/gi,' ').replace(/&quot;/gi,'"').replace(/&#0?39;/g,"'").replace(/&lt;/gi,'<').replace(/&gt;/gi,'>').replace(/&amp;/gi,'&').replace(/\s+/g,' ').trim();}
 function lvAddDays(iso,n){const d=new Date(iso+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
 function lvWeekEnd(t){const dow=(new Date(t+'T12:00:00Z').getUTCDay()+6)%7;return lvAddDays(t,6-dow);}
@@ -2415,6 +2432,7 @@ function lvSorted(rows){
   const byPri=(a,b)=>(LV_RANK[a.pri]-LV_RANK[b.pri])||(a.i-b.i);
   const str=(f)=>(a,b)=>{const x=f(a),y=f(b);if(!x&&y)return 1;if(x&&!y)return -1;return (x<y?-1:x>y?1:0)*d||byPri(a,b);};
   const C={
+    manual:(a,b)=>a.i-b.i,
     title:str(r=>r.plain.toLowerCase()),
     pri:(a,b)=>(LV_RANK[a.pri]-LV_RANK[b.pri])*d||(a.i-b.i),
     status:str(r=>String(LV_STLBL[r.st]||r.st||'').toLowerCase()),
@@ -2429,8 +2447,8 @@ function lvRowHTML(r){
   const nt=r.note.length>110?r.note.slice(0,108).trim()+'...':r.note;
   const sub=[nt?escHtml(nt):'',r.added?'added '+lvFmt(r.added,false):''].filter(Boolean).join(' &middot; ');
   const op=lvOpen.has(r.id);
-  return '<tr class="lvrow'+(op?' lvopen':'')+(r.done?' lvisdone':'')+(r.pinned?' lvpinned':'')+'" data-id="'+escAttr(r.id)+'">'+
-    '<td class="lvtask"><div class="lvtt"><span class="chev">&#9656;</span>'+(r.pinned?'<span class="lvpin" title="Pinned">&#9733;</span>':'')+r.title+'</div>'+
+  return '<tr class="lvrow'+(op?' lvopen':'')+(r.done?' lvisdone':'')+(r.pinned?' lvpinned':'')+'" data-id="'+escAttr(r.id)+'" data-band="'+(r.done?'Done':r.pri)+'">'+
+    '<td class="lvtask"><div class="lvtt"><span class="lvgrab" title="Drag to move">&#8942;&#8942;</span><span class="chev">&#9656;</span>'+(r.pinned?'<span class="lvpin" title="Pinned">&#9733;</span>':'')+r.title+'</div>'+
       (sub?'<div class="lvsub" title="'+escAttr(r.note)+'">'+sub+'</div>':'')+'</td>'+
     '<td><span class="lvpri lvp-'+r.pri+'">'+r.pri+'</span></td>'+
     '<td><span class="lvst st-'+escAttr(r.st)+'">'+escHtml(LV_STLBL[r.st]||r.st||'')+'</span></td>'+
@@ -2456,7 +2474,7 @@ function lvSectionHTML(sec){
     ?'<tr class="lvgh lvgh-pin"><td colspan="4"><span>&#9733; Pinned</span><span class="grpcount">'+sec.rows.length+'</span></td></tr>'
     :'<tr class="lvgh'+(col?' collapsed':'')+'" data-band="'+sec.band+'"><td colspan="4"><span class="grpcaret">&#9656;</span><span>'+PLABEL[sec.band]+'</span><span class="grpcount">'+sec.rows.length+'</span></td></tr>';
   if(col) return {html:head,shown:[]};
-  const sorted=lvSorted(sec.rows);
+  const sorted=(sec.band==='PIN'&&lvSort.k==='manual')?sec.rows.slice().sort((a,b)=>(LV_RANK[a.pri]-LV_RANK[b.pri])||(a.i-b.i)):lvSorted(sec.rows);
   let html=head, shown=sorted;
   if(lvSort.k==='due'){
     const dated=sorted.filter(r=>r.due), none=sorted.filter(r=>!r.due);
@@ -2481,8 +2499,77 @@ function lvRender(){
   const b=lvBuild();
   document.getElementById('lvcount').innerHTML=b.count;
   tb.innerHTML=b.body;
+  document.body.classList.toggle('lv-manual',lvSort.k==='manual');
+  const ob=document.getElementById('lvorder'); if(ob)ob.classList.toggle('on',lvSort.k==='manual');
   document.querySelectorAll('#listview th[data-k]').forEach(th=>{const a=th.querySelector('.lvarr');if(a)a.remove();if(th.dataset.k===lvSort.k){const s=document.createElement('span');s.className='lvarr';s.innerHTML=lvSort.dir===1?'&#9650;':'&#9660;';th.appendChild(s);}});
   tb.querySelectorAll('tr.lvdetail').forEach(tr=>{const id=tr.dataset.id;if(byId[id]&&LV_RANK[pri(id)]!==undefined){openSet.add(id);tr.firstChild.appendChild(buildRow(id,pri(id)));}});
+}
+/* ---- 14 Dec 2026: My order (Vitaley: "I cant move the cards around as I wish"). One order for List and Cards: the order array. ---- */
+/* one-time seed: keep each priority section in the order the Due date sort showed it. Pinned and done rows keep their slots. No page access. */
+function lvFreeze(ord,rows){
+  const out=ord.slice();
+  ['P0','P1','P2','P3'].forEach(b=>{
+    const rs=rows.filter(r=>!r.done&&!r.pinned&&r.pri===b&&ord.indexOf(r.id)>=0);
+    if(rs.length<2)return;
+    const sorted=rs.slice().sort((x,y)=>{if(!x.due&&y.due)return 1;if(x.due&&!y.due)return -1;return (x.due<y.due?-1:x.due>y.due?1:0)||(ord.indexOf(x.id)-ord.indexOf(y.id));});
+    const slots=rs.map(r=>ord.indexOf(r.id)).sort((p,q)=>p-q);
+    sorted.forEach((r,n)=>{out[slots[n]]=r.id;});
+  });
+  return out;
+}
+/* move one id in front of another id, or to the end of a priority section. No page access. */
+function lvMove(ord,dragId,beforeId,band,priOf){
+  if(ord.indexOf(dragId)<0)return ord.slice();
+  const out=ord.filter(x=>x!==dragId);
+  if(beforeId&&beforeId!==dragId){const j=out.indexOf(beforeId);if(j>=0){out.splice(j,0,dragId);return out;}}
+  let last=-1; out.forEach((x,i)=>{if(priOf(x)===band)last=i;});
+  if(last>=0)out.splice(last+1,0,dragId); else out.push(dragId);
+  return out;
+}
+let lvDrag=null, lvDragEnd=0;
+function lvStartDrag(e,tr){
+  if(lvSort.k!=='manual'||lvDrag)return; const id=tr.dataset.id; if(!byId[id]||isPinned(id)||tr.classList.contains('lvisdone'))return;
+  e.preventDefault();
+  const ghost=document.createElement('div'); ghost.className='lvghost'; ghost.textContent=lvPlain(fld(id,'title'));
+  const r=tr.getBoundingClientRect(); ghost.style.left=(r.left+8)+'px'; ghost.style.top=(e.clientY-16)+'px'; document.body.appendChild(ghost);
+  tr.classList.add('lvdragging'); const det=tr.nextElementSibling; if(det&&det.classList.contains('lvdetail'))det.classList.add('lvdragging');
+  document.body.classList.add('dragging-now');
+  const line=document.createElement('tr'); line.className='lvdropline'; line.innerHTML='<td colspan="4"></td>';
+  lvDrag={id,tr,ghost,line,target:null};
+  window.addEventListener('pointermove',lvOnDrag); window.addEventListener('pointerup',lvEndDrag); window.addEventListener('pointercancel',lvEndDrag);
+}
+function lvOnDrag(e){
+  const d=lvDrag; if(!d)return;
+  d.ghost.style.top=(e.clientY-16)+'px';
+  const m=80; if(e.clientY<m)window.scrollBy(0,-16); else if(innerHeight-e.clientY<m)window.scrollBy(0,16);
+  const tb=document.getElementById('lvbody');
+  tb.querySelectorAll('tr.lvgh.lvdropok').forEach(g=>g.classList.remove('lvdropok'));
+  d.line.remove(); d.target=null;
+  const doneHead=tb.querySelector('tr.lvgh[data-band="Done"]'); if(doneHead&&doneHead.getBoundingClientRect().top<=e.clientY)return;
+  let head=null; tb.querySelectorAll('tr.lvgh[data-band]').forEach(h=>{if(h.dataset.band!=='Done'&&h.getBoundingClientRect().top-6<=e.clientY)head=h;});
+  if(!head)return;
+  const band=head.dataset.band;
+  const rows=[...tb.querySelectorAll('tr.lvrow[data-band="'+band+'"]:not(.lvpinned):not(.lvdragging)')];
+  let before=null; for(const row of rows){const rr=row.getBoundingClientRect(); if(e.clientY<rr.top+rr.height/2){before=row;break;}}
+  if(before){before.parentNode.insertBefore(d.line,before); d.target={beforeId:before.dataset.id,band};}
+  else{
+    if(rows.length){let last=rows[rows.length-1]; const nx=last.nextElementSibling; if(nx&&nx.classList.contains('lvdetail'))last=nx; last.parentNode.insertBefore(d.line,last.nextSibling);}
+    else head.classList.add('lvdropok');
+    d.target={beforeId:null,band};
+  }
+}
+function lvEndDrag(){
+  window.removeEventListener('pointermove',lvOnDrag); window.removeEventListener('pointerup',lvEndDrag); window.removeEventListener('pointercancel',lvEndDrag);
+  document.body.classList.remove('dragging-now');
+  const d=lvDrag; lvDrag=null; if(!d)return;
+  d.ghost.remove(); d.line.remove(); lvDragEnd=Date.now();
+  if(d.target){
+    const beforeId=d.target.beforeId, band=d.target.band;
+    order=lvMove(order,d.id,beforeId,band,pri);
+    if(pri(d.id)!==band){ovr[d.id]=ovr[d.id]||{}; ovr[d.id].pri=band; logEvt('priority',d.id,band);}
+    save();
+  }
+  render();
 }
 function lvSetView(v){
   lvView=(v==='cards')?'cards':'list'; try{localStorage.setItem(VKEY,lvView);}catch(e){}
@@ -2492,11 +2579,15 @@ function lvSetView(v){
   render();
 }
 (function(){
+  /* one-time, 14 Dec 2026: My order starts as exactly what the Due date sort showed; the order before it is kept under a backup key */
+  try{const SK='gethookd_board_lvmanual_seed_20261214'; if(!localStorage.getItem(SK)){localStorage.setItem('gethookd_board_order_backup_20261214',JSON.stringify(order)); order=lvFreeze(order,lvRows()); localStorage.setItem(OKEY,JSON.stringify(order)); localStorage.setItem(SK,'1');}}catch(e){}
   const cardsRender=render;
   render=function(){cardsRender(); if(lvView==='list')lvRender();};
+  document.getElementById('lvbody').addEventListener('pointerdown',e=>{if(e.button!==0)return;const g=e.target.closest('.lvgrab');if(!g)return;const tr=g.closest('tr.lvrow');if(tr)lvStartDrag(e,tr);});
+  document.getElementById('lvorder').addEventListener('click',()=>{lvSort={k:'manual',dir:1};lvSaveSort();lvRender();});
   document.getElementById('viewbar').addEventListener('click',e=>{const b=e.target.closest('.vbtn');if(b)lvSetView(b.dataset.v);});
-  document.getElementById('lvbody').addEventListener('click',e=>{const gh=e.target.closest('tr.lvgh[data-band]');if(gh){lvToggleGroup(gh.dataset.band);return;}const tr=e.target.closest('tr.lvrow');if(!tr)return;const id=tr.dataset.id;if(lvOpen.has(id)){lvOpen.delete(id);openSet.delete(id);}else lvOpen.add(id);lvRender();});
-  document.querySelector('#listview thead').addEventListener('click',e=>{const th=e.target.closest('th[data-k]');if(!th)return;if(lvSort.k===th.dataset.k)lvSort.dir=-lvSort.dir;else lvSort={k:th.dataset.k,dir:1};lvRender();});
+  document.getElementById('lvbody').addEventListener('click',e=>{if(e.target.closest('.lvgrab')||Date.now()-lvDragEnd<300)return;const gh=e.target.closest('tr.lvgh[data-band]');if(gh){lvToggleGroup(gh.dataset.band);return;}const tr=e.target.closest('tr.lvrow');if(!tr)return;const id=tr.dataset.id;if(lvOpen.has(id)){lvOpen.delete(id);openSet.delete(id);}else lvOpen.add(id);lvRender();});
+  document.querySelector('#listview thead').addEventListener('click',e=>{const th=e.target.closest('th[data-k]');if(!th)return;if(lvSort.k===th.dataset.k)lvSort.dir=-lvSort.dir;else lvSort={k:th.dataset.k,dir:1};lvSaveSort();lvRender();});
   const g=id=>document.getElementById(id);
   g('lvf-pri').addEventListener('change',e=>{lvF.pri=e.target.value;lvRender();});
   g('lvf-status').addEventListener('change',e=>{lvF.status=e.target.value;lvRender();});
@@ -2515,7 +2606,7 @@ function lvSetView(v){
 .chk,.dbox,.grab,.tctl select,.pinbtn,#daysel{pointer-events:none} #addtask,#reset,.newform,.t-edit,#saved{display:none!important} .ditem{cursor:default}
 </style>
 <script>
-const GEN=1797232160386;
+const GEN=1797232467152;
 function livePaint(ms){const el=document.getElementById('live'),tx=document.getElementById('livetxt');if(!el)return;const age=(Date.now()-ms)/60000;el.className='';
  if(age<120){el.className='on';tx.textContent='Live, updated '+(age<1?'just now':Math.round(age)+' min ago');}
  else if(age<1440){el.className='stale';tx.textContent='Last update '+Math.round(age/60)+' h ago';}
